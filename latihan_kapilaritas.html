@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal Kapilaritas - Tampilan Jelas</title>
+    <!-- Mengambil font Poppins dengan ketebalan 400, 500 (Medium), 600 (SemiBold), dan 700 (Bold) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); /* Gradasi biru segar */
+            --accent-color: #3B3B98; /* Biru tua yang tegas */
+            --button-color: #2c3e50;
+            --button-hover: #34495e;
+            --active-color: #e74c3c;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #1e272e; /* Hampir hitam, sangat jelas */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7; /* Spasi antar baris sedikit diperlebar */
+            padding: 20px;
+            margin: 0;
+            font-weight: 500; /* Membuat teks default agak tebal (Medium) */
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-size: 2.4em; 
+            font-weight: 700; /* Judul sangat tebal */
+            letter-spacing: 0.5px;
+        }
+        
+        header h3 { 
+            margin-top: 10px; 
+            font-weight: 400; 
+            opacity: 0.9; 
+            font-size: 1.1em;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--accent-color);
+        }
+
+        h2 {
+            color: var(--accent-color);
+            border-bottom: 2px solid #dfe6e9;
+            padding-bottom: 15px;
+            margin-top: 0;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .question-box {
+            background-color: #ecf0f1;
+            padding: 25px;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 6px;
+            margin-bottom: 25px;
+            color: #2d3436;
+            font-weight: 500;
+            font-size: 1.05em; /* Teks soal sedikit lebih besar */
+        }
+
+        /* Tombol tanpa Emoji, menggunakan CSS Arrow */
+        .toggle-btn {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--button-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn:hover { 
+            background-color: var(--button-hover); 
+            transform: translateY(-2px);
+        }
+
+        .toggle-btn.open { 
+            background-color: var(--active-color); 
+        }
+
+        /* Membuat panah dengan CSS murni */
+        .arrow-icon {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-right: 3px solid white;
+            border-bottom: 3px solid white;
+            transform: rotate(45deg); /* Panah ke bawah */
+            transition: transform 0.3s ease;
+            margin-bottom: 3px;
+        }
+
+        .toggle-btn.open .arrow-icon {
+            transform: rotate(-135deg); /* Panah ke atas */
+            margin-bottom: -3px;
+        }
+
+        .solution-section {
+            display: none;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed #b2bec3;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .solution-section.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; margin-top: 10px; }
+            to { opacity: 1; margin-top: 25px; }
+        }
+
+        .known-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .known-item {
+            background: #dfe6e9;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            color: #2d3436;
+            font-weight: 600; /* Variabel diketahui dibuat tebal */
+            border: 1px solid #b2bec3;
+        }
+
+        mjx-container {
+            font-size: 120% !important; /* Rumus diperbesar */
+            margin: 20px 0 !important;
+            font-weight: bold; /* Menambah ketebalan pada render MathJax */
+            opacity: 0.95;
+        }
+
+        .answer-highlight {
+            font-weight: 700;
+            color: #27ae60;
+            font-size: 1.25em;
+            padding: 5px 10px;
+            background-color: rgba(46, 204, 113, 0.1);
+            border-radius: 4px;
+            border-bottom: 3px solid #27ae60;
+        }
+
+        h3 {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-bottom: 20px;
+            color: #636e72;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Latihan Soal Kapilaritas</h1>
+    </header>
+
+    <!-- Soal 1 -->
+    <div class="card">
+        <h2>Soal 1: Mencari Tegangan Permukaan (\(\gamma\))</h2>
+        <div class="question-box">
+            Sebuah pipa kapiler dengan jari-jari \(0,5 \text{ mm}\) dimasukkan ke dalam zat cair yang memiliki massa jenis \(800 \text{ kg/m}^3\). Jika zat cair tersebut naik setinggi \(4 \text{ cm}\) di dalam pipa dan sudut kontaknya adalah \(0^\circ\) (\(\cos 0^\circ = 1\)), berapakah besar tegangan permukaan zat cair tersebut?
+        </div>
+
+        <button class="toggle-btn">
+            <span>Lihat Jawaban & Pembahasan</span>
+            <div class="arrow-icon"></div>
+        </button>
+
+        <div class="solution-section">
+            <h3>Jawaban & Pembahasan</h3>
+            
+            <p><strong>Diketahui:</strong></p>
+            <div class="known-container">
+                <span class="known-item">\(r = 0,5 \text{ mm} = 5 \times 10^{-4} \text{ m}\)</span>
+                <span class="known-item">\(h = 4 \text{ cm} = 0,04 \text{ m}\)</span>
+                <span class="known-item">\(\rho = 800 \text{ kg/m}^3\)</span>
+                <span class="known-item">\(\theta = 0^\circ \rightarrow \cos \theta = 1\)</span>
+                <span class="known-item">\(g = 10 \text{ m/s}^2\)</span>
+            </div>
+
+            <p><strong>Ditanya:</strong> Tegangan permukaan (\(\gamma\))?</p>
+
+            <p><strong>Penyelesaian:</strong></p>
+            <p>Menggunakan rumus dasar kapilaritas:</p>
+            $$h = \frac{2 \gamma \cos \theta}{\rho g r}$$
+            
+            <p>Kita ubah rumus untuk mencari \(\gamma\) (kali silang):</p>
+            $$\gamma = \frac{h \cdot \rho \cdot g \cdot r}{2 \cos \theta}$$
+
+            <p>Masukkan nilai yang diketahui:</p>
+            $$\gamma = \frac{0,04 \cdot 800 \cdot 10 \cdot (5 \times 10^{-4})}{2 \cdot 1}$$
+            
+            <p>Lakukan perkalian:</p>
+            $$\gamma = \frac{320 \cdot 0,0005}{2}$$
+            $$\gamma = \frac{0,16}{2}$$
+            $$\gamma = 0,08 \text{ N/m}$$
+
+            <p>Jadi, tegangan permukaan zat cair tersebut adalah <span class="answer-highlight">\(0,08 \text{ N/m}\)</span>.</p>
+        </div>
+    </div>
+
+    <!-- Soal 2 -->
+    <div class="card">
+        <h2>Soal 2: Mencari Jari-jari Pipa Kapiler (\(r\))</h2>
+        <div class="question-box">
+            Air dengan massa jenis \(1.000 \text{ kg/m}^3\) dan tegangan permukaan \(0,5 \text{ N/m}\) mengalami kenaikan setinggi \(2 \text{ cm}\) dalam sebuah pipa kapiler. Jika sudut kontak antara air dan dinding pipa adalah \(60^\circ\) (\(\cos 60^\circ = 0,5\)) dan percepatan gravitasi \(10 \text{ m/s}^2\), hitunglah jari-jari pipa kapiler tersebut.
+        </div>
+
+        <button class="toggle-btn">
+            <span>Lihat Jawaban & Pembahasan</span>
+            <div class="arrow-icon"></div>
+        </button>
+
+        <div class="solution-section">
+            <h3>Jawaban & Pembahasan</h3>
+            
+            <p><strong>Diketahui:</strong></p>
+            <div class="known-container">
+                <span class="known-item">\(\rho = 1.000 \text{ kg/m}^3\)</span>
+                <span class="known-item">\(\gamma = 0,5 \text{ N/m}\)</span>
+                <span class="known-item">\(h = 2 \text{ cm} = 0,02 \text{ m}\)</span>
+                <span class="known-item">\(\theta = 60^\circ \rightarrow \cos 60^\circ = 0,5\)</span>
+                <span class="known-item">\(g = 10 \text{ m/s}^2\)</span>
+            </div>
+
+            <p><strong>Ditanya:</strong> Jari-jari pipa (\(r\))?</p>
+
+            <p><strong>Penyelesaian:</strong></p>
+            <p>Menggunakan rumus kapilaritas:</p>
+            $$h = \frac{2 \gamma \cos \theta}{\rho g r}$$
+
+            <p>Masukkan nilai ke dalam rumus:</p>
+            $$0,02 = \frac{2 \cdot 0,5 \cdot 0,5}{1.000 \cdot 10 \cdot r}$$
+            
+            <p>Sederhanakan bagian pembilang (atas) dan penyebut (bawah):</p>
+            $$0,02 = \frac{0,5}{10.000 \cdot r}$$
+
+            <p>Pindahkan variabel \(r\) ke kiri dan \(0,02\) ke kanan (tukar posisi):</p>
+            $$r = \frac{0,5}{10.000 \cdot 0,02}$$
+            $$r = \frac{0,5}{200}$$
+            $$r = 0,0025 \text{ m}$$
+
+            <p>Konversi ke milimeter (mm):</p>
+            $$r = 0,0025 \times 1.000 \text{ mm}$$
+            $$r = 2,5 \text{ mm}$$
+
+            <p>Jadi, jari-jari pipa kapiler tersebut adalah <span class="answer-highlight">\(2,5 \text{ mm}\)</span>.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p> Kelompok 5 </p>
+    </footer>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleButtons = document.querySelectorAll('.toggle-btn');
+        
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Toggle tampilan solusi
+                const solution = this.nextElementSibling;
+                solution.classList.toggle('active');
+                
+                // Toggle gaya tombol
+                this.classList.toggle('open');
+                
+                // Mengubah teks tombol (Tanpa Emoji)
+                const textSpan = this.querySelector('span');
+                if (solution.classList.contains('active')) {
+                    textSpan.textContent = "Sembunyikan Pembahasan";
+                } else {
+                    textSpan.textContent = "Lihat Jawaban & Pembahasan";
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
