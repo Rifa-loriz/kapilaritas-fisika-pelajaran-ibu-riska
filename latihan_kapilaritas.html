@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Latihan Soal Kapilaritas - Tampilan Jelas</title>
-    <!-- Mengambil font Poppins dengan ketebalan 400, 500 (Medium), 600 (SemiBold), dan 700 (Bold) -->
+    <title>Latihan Soal Kapilaritas - Dengan Sandi</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
@@ -12,24 +11,24 @@
     
     <style>
         :root {
-            --primary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); /* Gradasi biru segar */
-            --accent-color: #3B3B98; /* Biru tua yang tegas */
+            --primary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --accent-color: #3B3B98;
             --button-color: #2c3e50;
             --button-hover: #34495e;
             --active-color: #e74c3c;
             --bg-color: #f0f2f5;
             --card-bg: #ffffff;
-            --text-color: #1e272e; /* Hampir hitam, sangat jelas */
+            --text-color: #1e272e;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
-            line-height: 1.7; /* Spasi antar baris sedikit diperlebar */
+            line-height: 1.7;
             padding: 20px;
             margin: 0;
-            font-weight: 500; /* Membuat teks default agak tebal (Medium) */
+            font-weight: 500;
         }
 
         .container {
@@ -50,17 +49,10 @@
         header h1 { 
             margin: 0; 
             font-size: 2.4em; 
-            font-weight: 700; /* Judul sangat tebal */
+            font-weight: 700;
             letter-spacing: 0.5px;
         }
         
-        header h3 { 
-            margin-top: 10px; 
-            font-weight: 400; 
-            opacity: 0.9; 
-            font-size: 1.1em;
-        }
-
         .card {
             background-color: var(--card-bg);
             border-radius: 12px;
@@ -87,10 +79,9 @@
             margin-bottom: 25px;
             color: #2d3436;
             font-weight: 500;
-            font-size: 1.05em; /* Teks soal sedikit lebih besar */
+            font-size: 1.05em;
         }
 
-        /* Tombol tanpa Emoji, menggunakan CSS Arrow */
         .toggle-btn {
             width: 100%;
             padding: 18px;
@@ -118,22 +109,65 @@
             background-color: var(--active-color); 
         }
 
-        /* Membuat panah dengan CSS murni */
         .arrow-icon {
             display: inline-block;
             width: 10px;
             height: 10px;
             border-right: 3px solid white;
             border-bottom: 3px solid white;
-            transform: rotate(45deg); /* Panah ke bawah */
+            transform: rotate(45deg);
             transition: transform 0.3s ease;
             margin-bottom: 3px;
         }
 
         .toggle-btn.open .arrow-icon {
-            transform: rotate(-135deg); /* Panah ke atas */
+            transform: rotate(-135deg);
             margin-bottom: -3px;
         }
+
+        /* --- STYLE BARU UNTUK INPUT SANDI --- */
+        .password-container {
+            display: none; /* Sembunyi secara default */
+            margin-top: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #dfe6e9;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .password-container input {
+            padding: 12px;
+            width: 60%;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .password-container input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .password-container button {
+            padding: 12px 20px;
+            margin-left: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .password-container button:hover {
+            background-color: #2c2c7c;
+        }
+        /* ----------------------------------- */
 
         .solution-section {
             display: none;
@@ -163,14 +197,14 @@
             border-radius: 6px;
             font-size: 0.95em;
             color: #2d3436;
-            font-weight: 600; /* Variabel diketahui dibuat tebal */
+            font-weight: 600;
             border: 1px solid #b2bec3;
         }
 
         mjx-container {
-            font-size: 120% !important; /* Rumus diperbesar */
+            font-size: 120% !important;
             margin: 20px 0 !important;
-            font-weight: bold; /* Menambah ketebalan pada render MathJax */
+            font-weight: bold;
             opacity: 0.95;
         }
 
@@ -206,19 +240,23 @@
         <h1>Latihan Soal Kapilaritas</h1>
     </header>
 
-    <!-- Soal 1 -->
     <div class="card">
         <h2>Soal 1: Mencari Tegangan Permukaan (\(\gamma\))</h2>
         <div class="question-box">
             Sebuah pipa kapiler dengan jari-jari \(0,5 \text{ mm}\) dimasukkan ke dalam zat cair yang memiliki massa jenis \(800 \text{ kg/m}^3\). Jika zat cair tersebut naik setinggi \(4 \text{ cm}\) di dalam pipa dan sudut kontaknya adalah \(0^\circ\) (\(\cos 0^\circ = 1\)), berapakah besar tegangan permukaan zat cair tersebut?
         </div>
 
-        <button class="toggle-btn">
+        <button class="toggle-btn" id="btn-1">
             <span>Lihat Jawaban & Pembahasan</span>
             <div class="arrow-icon"></div>
         </button>
 
-        <div class="solution-section">
+        <div class="password-container" id="pass-box-1">
+            <input type="password" id="input-sandi-1" placeholder="Masukkan sandi...">
+            <button onclick="checkPassword(1)">Cek</button>
+        </div>
+
+        <div class="solution-section" id="solution-1">
             <h3>Jawaban & Pembahasan</h3>
             
             <p><strong>Diketahui:</strong></p>
@@ -251,19 +289,23 @@
         </div>
     </div>
 
-    <!-- Soal 2 -->
     <div class="card">
         <h2>Soal 2: Mencari Jari-jari Pipa Kapiler (\(r\))</h2>
         <div class="question-box">
             Air dengan massa jenis \(1.000 \text{ kg/m}^3\) dan tegangan permukaan \(0,5 \text{ N/m}\) mengalami kenaikan setinggi \(2 \text{ cm}\) dalam sebuah pipa kapiler. Jika sudut kontak antara air dan dinding pipa adalah \(60^\circ\) (\(\cos 60^\circ = 0,5\)) dan percepatan gravitasi \(10 \text{ m/s}^2\), hitunglah jari-jari pipa kapiler tersebut.
         </div>
 
-        <button class="toggle-btn">
+        <button class="toggle-btn" id="btn-2">
             <span>Lihat Jawaban & Pembahasan</span>
             <div class="arrow-icon"></div>
         </button>
 
-        <div class="solution-section">
+        <div class="password-container" id="pass-box-2">
+            <input type="password" id="input-sandi-2" placeholder="Masukkan sandi...">
+            <button onclick="checkPassword(2)">Cek</button>
+        </div>
+
+        <div class="solution-section" id="solution-2">
             <h3>Jawaban & Pembahasan</h3>
             
             <p><strong>Diketahui:</strong></p>
@@ -307,27 +349,69 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const toggleButtons = document.querySelectorAll('.toggle-btn');
-        
-        toggleButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                // Toggle tampilan solusi
-                const solution = this.nextElementSibling;
-                solution.classList.toggle('active');
-                
-                // Toggle gaya tombol
-                this.classList.toggle('open');
-                
-                // Mengubah teks tombol (Tanpa Emoji)
-                const textSpan = this.querySelector('span');
-                if (solution.classList.contains('active')) {
-                    textSpan.textContent = "Sembunyikan Pembahasan";
-                } else {
-                    textSpan.textContent = "Lihat Jawaban & Pembahasan";
-                }
-            });
-        });
+        // Setup tombol utama
+        setupButton(1);
+        setupButton(2);
     });
+
+    function setupButton(id) {
+        const btn = document.getElementById(`btn-${id}`);
+        const passBox = document.getElementById(`pass-box-${id}`);
+        const solution = document.getElementById(`solution-${id}`);
+        const textSpan = btn.querySelector('span');
+
+        btn.addEventListener('click', function() {
+            // Jika solusi sudah terbuka, tutup saja
+            if (solution.classList.contains('active')) {
+                solution.classList.remove('active');
+                btn.classList.remove('open');
+                passBox.style.display = 'none'; // Sembunyikan input juga
+                textSpan.textContent = "Lihat Jawaban & Pembahasan";
+            } 
+            // Jika solusi belum terbuka, tampilkan input password
+            else {
+                if (passBox.style.display === 'block') {
+                    passBox.style.display = 'none'; // Kalau diklik lagi, sembunyikan input
+                } else {
+                    passBox.style.display = 'block'; // Tampilkan input di bawah tombol
+                    // Fokus ke input otomatis agar mudah diketik
+                    document.getElementById(`input-sandi-${id}`).focus();
+                }
+            }
+        });
+
+        // Tambahkan fitur tekan "Enter" di kolom input
+        const inputField = document.getElementById(`input-sandi-${id}`);
+        inputField.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword(id);
+            }
+        });
+    }
+
+    function checkPassword(id) {
+        const input = document.getElementById(`input-sandi-${id}`);
+        const passBox = document.getElementById(`pass-box-${id}`);
+        const solution = document.getElementById(`solution-${id}`);
+        const btn = document.getElementById(`btn-${id}`);
+        const textSpan = btn.querySelector('span');
+
+        const sandiBenar = "fisika keren";
+
+        if (input.value.toLowerCase() === sandiBenar) {
+            // Jika Benar
+            passBox.style.display = 'none'; // Sembunyikan kotak sandi
+            solution.classList.add('active'); // Tampilkan jawaban
+            btn.classList.add('open'); // Ubah gaya tombol
+            textSpan.textContent = "Sembunyikan Pembahasan";
+            input.value = ""; // Reset input
+        } else {
+            // Jika Salah - Munculkan Alert sesuai request
+            alert("Ciee gak bisa jawab ya");
+            input.value = ""; // Kosongkan input biar bisa coba lagi
+            input.focus();
+        }
+    }
 </script>
 
 </body>
